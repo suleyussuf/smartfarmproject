@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Workers</h1>
+
+<a href="/workers/add/" class="btn">+ Add Worker</a>
+
+<table>
+<tr>
+    <th>Name</th>
+    <th>Role</th>
+    <th>Phone</th>
+    <th>Actions</th>
+</tr>
+
+{% for worker in workers %}
+<tr>
+    <td>{{ worker.name }}</td>
+    <td>{{ worker.role }}</td>
+    <td>{{ worker.phone }}</td>
+    <td>
+        <a href="/workers/edit/{{ worker.id }}">Edit</a>
+        <a href="/workers/delete/{{ worker.id }}">Delete</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Livestock</h1>
+
+<a href="/livestock/add/" class="btn">+ Add</a>
+
+<table>
+<tr>
+    <th>Name</th>
+    <th>Type</th>
+    <th>Qty</th>
+    <th>Actions</th>
+</tr>
+
+{% for item in items %}
+<tr>
+    <td>{{ item.name }}</td>
+    <td>{{ item.animal_type }}</td>
+    <td>{{ item.quantity }}</td>
+    <td>
+        <a href="/livestock/edit/{{ item.id }}">Edit</a>
+        <a href="/livestock/delete/{{ item.id }}">Delete</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

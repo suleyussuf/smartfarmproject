@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+    <h1>Smart Farm Dashboard</h1>
+    <p>Welcome to your smart farm management system. Here you can monitor and manage all aspects of your farm efficiently.</p>
+    
+</section>
+
+<div class="grid">
+    <div class="card">
+        <div class="card-head">
+            <span class="card-icon">🐄</span>
+            <h3>Livestock</h3>
+        </div>
+        <p>{{ livestock }}</p>
+    </div>
+
+    <div class="card">
+        <div class="card-head">
+            <span class="card-icon">🌱</span>
+            <h3>Crops</h3>
+        </div>
+        <p>{{ crops }}</p>
+    </div>
+
+    <div class="card">
+        <div class="card-head">
+            <span class="card-icon">👨‍🌾</span>
+            <h3>Workers</h3>
+        </div>
+        <p>{{ workers }}</p>
+    </div>
+</div>
+{% endblock %}

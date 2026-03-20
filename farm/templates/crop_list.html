@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Crops</h1>
+
+<a href="/crops/add/" class="btn">+ Add Crop</a>
+
+<table>
+<tr>
+    <th>Name</th>
+    <th>Area</th>
+    <th>Planting Date</th>
+    <th>Actions</th>
+</tr>
+
+{% for crop in crops %}
+<tr>
+    <td>{{ crop.name }}</td>
+    <td>{{ crop.planted_area }}</td>
+    <td>{{ crop.planting_date }}</td>
+    <td>
+        <a href="/crops/edit/{{ crop.id }}">Edit</a>
+        <a href="/crops/delete/{{ crop.id }}">Delete</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}
